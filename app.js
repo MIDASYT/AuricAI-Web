@@ -20,7 +20,11 @@
       if(info.url!==expected)throw Error('El enlace no corresponde a la publicación.');
       a.href=expected;
       a.removeAttribute('aria-disabled');
-      a.textContent='Descargar '+(platform==='windows'?'EXE':'APK')+' · '+release.version+' ↓';
+      a.textContent='Descargar '+(platform==='windows'?'EXE':'APK')+' · '+release.version+' ';
+      const arrow=document.createElement('span');
+      arrow.setAttribute('aria-hidden','true');
+      arrow.textContent='↓';
+      a.appendChild(arrow);
       const hash=document.querySelector('[data-hash="'+platform+'"]');
       if(hash)hash.textContent='SHA-256: '+info.sha256;
     }
