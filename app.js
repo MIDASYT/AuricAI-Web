@@ -25,10 +25,9 @@
       arrow.setAttribute('aria-hidden','true');
       arrow.textContent='↓';
       a.appendChild(arrow);
-      const hash=document.querySelector('[data-hash="'+platform+'"]');
-      if(hash)hash.textContent='SHA-256: '+info.sha256;
+      const infoEl=document.getElementById(platform+'-info');
+      if(infoEl)infoEl.textContent='v'+release.version+' · '+(info.bytes/1048576).toFixed(1)+' MB · '+(platform==='windows'?'Instalador de 64 bits':'APK firmado');
     }
-    document.querySelectorAll('[data-version]').forEach(x=>x.textContent=release.version);
-    if(status)status.textContent='Descargas públicas verificadas para AuricAI '+release.version+'. Las compilaciones posteriores de desarrollo todavía no son versiones estables.';
+    if(status)status.textContent='Conecta tu cuenta Auric para sincronizar tus conversaciones entre Windows y Android.';
   }catch(error){unavailable('No se pudo validar la publicación. Comprueba la disponibilidad del sitio oficial.');}
 })();
