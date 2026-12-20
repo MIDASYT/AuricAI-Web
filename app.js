@@ -14,7 +14,7 @@
     if(release.publicDownloads!==true || release.channel!=='verified' || !/^\d+\.\d+\.\d+$/.test(release.version||''))throw Error('No hay versión pública.');
     for(const platform of ['windows','android']){
       const info=release[platform],a=document.querySelector('a[data-platform="'+platform+'"]');
-      const expectedName=platform==='windows'?'AuricAI_'+release.version+'_x64-setup.exe':'AuricAI-'+release.version+'-Android-ARM64.apk';
+      const expectedName=platform==='windows'?'Auric-AI-Setup-'+release.version+'.exe':'Auric-AI-'+release.version+'-Android.apk';
       if(!info || info.file!==expectedName || !/^[a-f0-9]{64}$/i.test(info.sha256||'') || !Number.isSafeInteger(info.bytes) || info.bytes<100000 || !a)throw Error('Metadatos inválidos.');
       const expected='https://github.com/MIDASYT/AuricAI-Web/releases/download/v'+release.version+'/'+expectedName;
       if(info.url!==expected)throw Error('El enlace no corresponde a la publicación.');
@@ -28,6 +28,6 @@
       const infoEl=document.getElementById(platform+'-info');
       if(infoEl)infoEl.textContent='v'+release.version+' · '+(info.bytes/1048576).toFixed(1)+' MB · '+(platform==='windows'?'Instalador de 64 bits':'APK firmado');
     }
-    if(status)status.textContent='Conecta tu cuenta Auric para sincronizar tus conversaciones entre Windows y Android.';
+    if(status)status.textContent='Conecta tu cuenta para sincronizar tus conversaciones entre Windows y Android.';
   }catch(error){unavailable('No se pudo validar la publicación. Comprueba la disponibilidad del sitio oficial.');}
 })();
